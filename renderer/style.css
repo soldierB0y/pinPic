@@ -1,0 +1,220 @@
+:root {
+  --bg-glass: rgba(25, 25, 25, 0.7);
+  --border-glass: rgba(255, 255, 255, 0.1);
+  --accent: #3498db;
+  --accent-glow: rgba(52, 152, 219, 0.3);
+  --text: #f0f0f0;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  color: var(--text);
+  overflow: hidden;
+  height: 100vh;
+  width: 100vw;
+  background: transparent;
+}
+
+.controller {
+  background: var(--bg-glass);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid var(--border-glass);
+  border-radius: 12px;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.5);
+  overflow: hidden;
+}
+
+/* CUSTOM TITLE BAR */
+.title-bar {
+  height: 30px;
+  background: rgba(0, 0, 0, 0.3);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 10px;
+  -webkit-app-region: drag;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.6);
+  user-select: none;
+}
+
+.window-controls {
+  display: flex;
+  gap: 8px;
+  -webkit-app-region: no-drag;
+}
+
+.title-bar-btn {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  cursor: pointer;
+  border: none;
+  background: #555;
+  transition: background 0.2s;
+}
+
+.title-bar-btn.close { background: #ff5f56; }
+.title-bar-btn.close:hover { background: #ff3b30; }
+.title-bar-btn.mini { background: #ffbd2e; }
+.title-bar-btn.pin { 
+  background: transparent; 
+  font-size: 10px; 
+  display: flex; 
+  align-items: center; 
+  justify-content: center;
+  margin-right: 5px;
+}
+.title-bar-btn.pin:hover { background: rgba(255,255,255,0.1); }
+
+
+.controller-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 10px;
+  gap: 12px;
+}
+
+
+.controller h1 {
+  font-size: 1.2rem;
+  font-weight: 600;
+  margin: 0;
+  text-shadow: 0 2px 4px rgba(0,0,0,0.5);
+}
+
+.btn {
+  -webkit-app-region: no-drag;
+  background: var(--accent);
+  border: none;
+  border-radius: 12px;
+  padding: 10px 20px;
+  color: white;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  box-shadow: 0 4px 15px var(--accent-glow);
+}
+
+.btn:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.1);
+}
+
+.btn:active {
+  transform: scale(0.95);
+}
+
+/* GADGET STYLE */
+.gadget-frame {
+  width: 100%;
+  height: 100%;
+  background: var(--bg-glass);
+  backdrop-filter: blur(10px);
+  display: flex;
+  flex-direction: column;
+  border-radius: 8px;
+  border: 1px solid var(--border-glass);
+  overflow: hidden;
+}
+
+.image-container {
+  flex: 1;
+  position: relative;
+  overflow: hidden;
+}
+
+
+.image-container img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  pointer-events: none;
+}
+
+.overlay-controls {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  display: flex;
+  gap: 8px;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+  -webkit-app-region: no-drag;
+}
+
+.gadget-frame:hover .overlay-controls {
+  opacity: 1;
+}
+
+.control-btn {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: none;
+  background: var(--bg-glass);
+  backdrop-filter: blur(5px);
+  color: white;
+  font-size: 14px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.control-btn:hover {
+  background: var(--accent);
+}
+
+/* Opacity slider for gadgets */
+.settings-bar {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 40px;
+  background: var(--bg-glass);
+  backdrop-filter: blur(5px);
+  display: flex;
+  align-items: center;
+  padding: 0 15px;
+  transform: translateY(100%);
+  transition: transform 0.2s ease;
+  -webkit-app-region: no-drag;
+}
+
+.gadget-frame:hover .settings-bar {
+  transform: translateY(0);
+}
+
+input[type=range] {
+  flex: 1;
+  cursor: pointer;
+}
+
+/* Status indicator for Pinned mode */
+.pinned-indicator {
+  position: absolute;
+  bottom: 10px;
+  right: 10px;
+  background: rgba(231, 76, 60, 0.8);
+  font-size: 10px;
+  padding: 2px 6px;
+  border-radius: 4px;
+  display: none;
+}
+
+body.is-pinned .pinned-indicator {
+  display: block;
+}

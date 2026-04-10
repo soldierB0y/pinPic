@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PinPic Controller</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .controller {
+            box-shadow: 0 0 20px rgba(52, 152, 219, 0.4);
+            border: 1px solid rgba(52, 152, 219, 0.5);
+            background: rgba(15, 15, 15, 0.95);
+        }
+        p { font-size: 0.8rem; opacity: 0.7; margin-top: 5px;}
+    </style>
+</head>
+<body>
+    <div class="controller">
+        <div class="title-bar">
+            <span>PinPic</span>
+            <div class="window-controls">
+                <button class="title-bar-btn mini" onclick="window.minimize()"></button>
+                <button class="title-bar-btn close" id="main-close-btn"></button>
+            </div>
+        </div>
+        <div class="controller-content">
+            <h1>📍 PinPic</h1>
+            <button class="btn" id="add-ref">Add Reference Image</button>
+            <p>Shortcuts: Alt+Shift+L to Unlock</p>
+        </div>
+    </div>
+
+    <script src="controller.js"></script>
+</body>
+
+</html>
