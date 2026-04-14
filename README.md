@@ -25,5 +25,4 @@ PinPic es un gadget para escritorio diseñado para artistas e ilustradores que n
 *   `Arrastrar`: Mueve la ventana por cualquier borde.
 *   `Deslizador`: Controla la transparencia.
 
----
-Hecho con ❤️ para creativos por **Antigravity**.
+
