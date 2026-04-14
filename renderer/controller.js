@@ -21,6 +21,21 @@ window.minimize = () => {
 };
 
 
+// Paste Support
+document.addEventListener('paste', (e) => {
+    const items = e.clipboardData.items;
+    for (let i = 0; i < items.length; i++) {
+        if (items[i].type.indexOf('image') !== -1) {
+            const blob = items[i].getAsFile();
+            const reader = new FileReader();
+            reader.onload = (event) => {
+                ipcRenderer.send('create-gadget', event.target.result);
+            };
+            reader.readAsDataURL(blob);
+        }
+    }
+});
+
 // Drag and Drop Support
 document.addEventListener('dragover', (e) => {
     e.preventDefault();
@@ -33,9 +48,11 @@ document.addEventListener('drop', (e) => {
 
     for (const f of e.dataTransfer.files) {
         // Simple check for image extension
-        if (/\.(jpg|jpeg|png|gif|webp|bmp)$/i.test(f.path)) {
+        if (/\.(jpg|jpeg|png|gif|webp|bmp|svg)$/i.test(f.path)) {
             ipcRenderer.send('create-gadget', f.path);
         }
     }
+
 });
+
 

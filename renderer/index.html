@@ -17,17 +17,23 @@
 <body>
     <div class="controller">
         <div class="title-bar">
-            <span>PinPic</span>
+            <div class="title-left">
+                <img class="app-logo" src="../icon.svg" alt="PinPic">
+                <span>PinPic</span>
+            </div>
             <div class="window-controls">
                 <button class="title-bar-btn mini" onclick="window.minimize()"></button>
                 <button class="title-bar-btn close" id="main-close-btn"></button>
             </div>
         </div>
         <div class="controller-content">
-            <h1>📍 PinPic</h1>
+            <h1>PinPic</h1>
             <button class="btn" id="add-ref">Add Reference Image</button>
+            <p>Paste Image (Ctrl+V) or Drop</p>
             <p>Shortcuts: Alt+Shift+L to Unlock</p>
+            <p style="font-size: 0.7rem; opacity: 0.5;">Settings and positions are auto-saved</p>
         </div>
+
     </div>
 
     <script src="controller.js"></script>

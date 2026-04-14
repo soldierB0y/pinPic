@@ -4,19 +4,26 @@
   "description": "Desktop reference gadget for artists",
   "main": "main.js",
   "scripts": {
-    "start": "electron ."
+    "prestart": "node scripts/generate-icon.js",
+    "start": "electron .",
+    "prebuild": "node scripts/generate-icon.js",
+    "prebuild:win": "node scripts/generate-icon.js",
+    "build": "electron-builder",
+    "build:win": "electron-builder --win"
   },
   "author": "Antigravity",
   "license": "MIT",
   "devDependencies": {
+    "@resvg/resvg-js": "^2.6.2",
     "electron": "^30.0.0",
-    "electron-builder": "^24.13.3"
+    "electron-builder": "^24.13.3",
+    "png-to-ico": "^2.1.8"
   },
   "build": {
     "appId": "com.antigravity.pinpic",
     "productName": "PinPic",
     "win": {
-      "icon": "icon.png",
+      "icon": "icon.ico",
       "target": [
         "portable"
       ]

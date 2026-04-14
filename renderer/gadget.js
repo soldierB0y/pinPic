@@ -1,4 +1,5 @@
 const { ipcRenderer } = require('electron');
+const { pathToFileURL } = require('url');
 
 const refImg = document.getElementById('ref-image');
 const pinBtn = document.getElementById('pin-btn');
@@ -9,8 +10,22 @@ const gadgetBody = document.getElementById('gadget-body');
 
 let isPinned = false;
 
-ipcRenderer.on('load-image', (event, imagePath) => {
-    refImg.src = `file://${imagePath}`;
+ipcRenderer.on('load-image', (event, imagePath, initialPin = false, initialOpacity = 1) => {
+    // Handle data URLs or local files
+    if (imagePath.startsWith('data:')) {
+        refImg.src = imagePath;
+    } else {
+        // Robust on Windows (spaces, backslashes, unicode)
+        refImg.src = pathToFileURL(imagePath).href;
+    }
+
+    isPinned = initialPin;
+    if (isPinned) {
+        gadgetBody.classList.add('is-pinned');
+    }
+
+    opacitySlider.value = initialOpacity;
+    refImg.parentElement.style.opacity = initialOpacity;
 });
 
 pinBtn.addEventListener('click', () => {
@@ -21,11 +36,9 @@ pinBtn.addEventListener('click', () => {
 function togglePin() {
     if (isPinned) {
         gadgetBody.classList.add('is-pinned');
-        // Tell main to set click-thru
         ipcRenderer.send(`toggle-pin-window`, true);
     } else {
         gadgetBody.classList.remove('is-pinned');
-        // Tell main to disable click-thru
         ipcRenderer.send(`toggle-pin-window`, false);
     }
 }
@@ -35,8 +48,11 @@ closeBtn.addEventListener('click', () => {
 });
 
 opacitySlider.addEventListener('input', (e) => {
-    refImg.parentElement.style.opacity = e.target.value;
+    const opacity = e.target.value;
+    refImg.parentElement.style.opacity = opacity;
+    ipcRenderer.send('update-opacity', opacity);
 });
+
 
 // Listen for global "Unlock All" from Main Process
 ipcRenderer.on('force-unlock', () => {
